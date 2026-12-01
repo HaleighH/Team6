@@ -97,7 +97,7 @@ class BedApp(App):
                 self.request.set_value(FORWARD_PIN, Value.INACTIVE)
                 self.request.set_value(REVERSE_PIN, Value.ACTIVE)
 
-            self.motor_on = False
+            self.motor_on = True
             button.text = "STOP MOTOR"
 
     # Change motor direction
