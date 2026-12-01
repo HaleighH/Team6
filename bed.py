@@ -25,26 +25,39 @@ class FirstScreen(Screen):
 class SecondScreen(Screen):
     pass
 
-MOTOR_PIN = 26
-DEBOUNCE_SECONDS = 0.3 # how long to ignore extra taps after one registers
+# GPIO pins
+FORWARD_PIN = 26
+REVERSE_PIN = 19
+
+DEBOUNCE_SECONDS = 0.3
+DIRECTION_DELAY = 0.05
 
 
-class BedApp(App): # Defines your app by inheriting from Kivy's App
-    def build(self): # returns display (called once)
-    # CHAT Set up GPIO
+class BedApp(App):
+
+    def build(self):
+
+        # Set up GPIO pins
         self.request = gpiod.request_lines(
             "/dev/gpiochip0",
-            consumer="motor-button",
+            consumer="motor-control",
             config={
-                MOTOR_PIN: gpiod.LineSettings(
+                FORWARD_PIN: gpiod.LineSettings(
                     direction=Direction.OUTPUT
-                )
+                ),
+                REVERSE_PIN: gpiod.LineSettings(
+                    direction=Direction.OUTPUT
+                ),
             },
         )
 
-        self.request.set_value(MOTOR_PIN, Value.INACTIVE)
+        # Start with both directions OFF
+        self.request.set_value(FORWARD_PIN, Value.INACTIVE)
+        self.request.set_value(REVERSE_PIN, Value.INACTIVE)
 
+        # Motor variables
         self.motor_on = False
+        self.direction = "Forward"
         self.last_toggle = 0.0
 
         # Load screens
@@ -56,7 +69,7 @@ class BedApp(App): # Defines your app by inheriting from Kivy's App
 
         return sm
 
-    # Motor button function
+    # Turn motor ON or OFF
     def toggle_motor(self, button):
 
         now = time.monotonic()
@@ -66,18 +79,69 @@ class BedApp(App): # Defines your app by inheriting from Kivy's App
 
         self.last_toggle = now
 
-        self.motor_on = not self.motor_on
-
         if self.motor_on:
-            self.request.set_value(MOTOR_PIN, Value.ACTIVE)
-            button.text = "OFF"
-        else:
-            self.request.set_value(MOTOR_PIN, Value.INACTIVE)
-            button.text = "ON"
+            # Turn both directions OFF
+            self.request.set_value(FORWARD_PIN, Value.INACTIVE)
+            self.request.set_value(REVERSE_PIN, Value.INACTIVE)
 
+            self.motor_on = False
+            button.text = "START MOTOR"
+
+        else:
+            # Activate selected direction
+            if self.direction == "Forward":
+                self.request.set_value(REVERSE_PIN, Value.INACTIVE)
+                self.request.set_value(FORWARD_PIN, Value.ACTIVE)
+
+            else:
+                self.request.set_value(FORWARD_PIN, Value.INACTIVE)
+                self.request.set_value(REVERSE_PIN, Value.ACTIVE)
+
+            self.motor_on = True
+            button.text = "STOP MOTOR"
+
+    # Change motor direction
+    def change_direction(self, button):
+
+        now = time.monotonic()
+
+        if now - self.last_toggle < DEBOUNCE_SECONDS:
+            return
+
+        self.last_toggle = now
+
+        # Turn both directions OFF before changing
+        self.request.set_value(FORWARD_PIN, Value.INACTIVE)
+        self.request.set_value(REVERSE_PIN, Value.INACTIVE)
+
+        # Update direction
+        if self.direction == "Forward":
+            self.direction = "Reverse"
+        else:
+            self.direction = "Forward"
+
+        # If motor was running, activate the new direction
+        if self.motor_on:
+
+            time.sleep(DIRECTION_DELAY)
+
+            if self.direction == "Forward":
+                self.request.set_value(FORWARD_PIN, Value.ACTIVE)
+            else:
+                self.request.set_value(REVERSE_PIN, Value.ACTIVE)
+
+        # Update direction button
+        button.text = "Direction: " + self.direction
+
+        # If motor is stopped, leave both outputs OFF
+
+    # Turn motor OFF when application closes
     def on_stop(self):
 
         if hasattr(self, 'request'):
-            self.request.set_value(MOTOR_PIN, Value.INACTIVE)
+            self.request.set_value(FORWARD_PIN, Value.INACTIVE)
+            self.request.set_value(REVERSE_PIN, Value.INACTIVE)
             self.request.release()
+
+
 BedApp().run()
