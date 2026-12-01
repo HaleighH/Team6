@@ -10,6 +10,7 @@ from gpiod.line import Direction, Value # Direction (input or output) and Value 
 from kivy.app import App # base class for every Kivy program
 from kivy.uix.button import Button # clickable widget
 from kivy.uix.floatlayout import FloatLayout # freely position and size UI elements
+from kivy.uix.label import Label
 
 MOTOR_PIN = 26
 DEBOUNCE_SECONDS = 0.3 # how long to ignore extra taps after one registers
@@ -29,6 +30,9 @@ class BedApp(App): # Defines your app by inheriting from Kivy's App
         self.led_on = False # tracks whether the LED is currently on
         self.last_toggle = 0.0 # records the time of the last accepted tap
 
+        # create Label
+        return Label(text='Hello Nurse')
+        
         # Creates the button:
         self.button = Button(
             text="OFF",
