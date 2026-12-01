@@ -70,4 +70,4 @@ class BedApp(App): # Defines your app by inheriting from Kivy's App
         self.request.release()
 
 # Creates an instance of your app and starts it.
-LedApp().run()
+BedApp().run()
