@@ -1,14 +1,13 @@
-
-  <FirstScreen>:
-          Button:
-            text: 'To Screen two'
-            on_press:
-              root.manager.transition.direction = 'left'
-              root.manager.current = 'second'
-  <SecondScreen>:
-          Button:
-            text: 'To Screen one'
-            on_press:
-              root.manager.transition.direction = 'left'
-              root.manager.current = 'second'
+<FirstScreen>:
+  Button:
+    text: 'To Screen two'
+    on_press:
+      root.manager.transition.direction = 'left'
+      root.manager.current = 'second'
+<SecondScreen>:
+  Button:
+    text: 'To Screen one'
+    on_press:
+      root.manager.transition.direction = 'left'
+      root.manager.current = 'second'
   
