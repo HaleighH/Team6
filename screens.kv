@@ -9,14 +9,16 @@
       if self.image_ratio < self.parent.width / self.parent.height \
       else (self.parent.height * self.image_ratio, self.parent.height)
     pos_hint: {'center_x': 0.5, 'center_y': 0.5 }
-    
-  Button:
-    text: 'To Screen two'
-    on_press:
-      root.manager.transition.direction = 'left'
-      root.manager.current = 'second'
-    background_color: 0,0,0,0.2
-    background_normal: '' # remove default button BG
+  GridLayout:  
+    rows: 3
+    cols: 3
+    Button:
+      text: 'To Screen two'
+      on_press:
+        root.manager.transition.direction = 'left'
+        root.manager.current = 'second'
+      background_color: 0,0,0,0.2
+      background_normal: '' # remove default button BG
 <SecondScreen>:
   Button:
     text: 'To Screen one'
