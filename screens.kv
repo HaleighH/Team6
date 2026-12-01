@@ -1,9 +1,14 @@
 <FirstScreen>:
+  Image: 
+    source 'background.png' 
+    
   Button:
     text: 'To Screen two'
     on_press:
       root.manager.transition.direction = 'left'
       root.manager.current = 'second'
+    background_color: 0,0,0,0.2
+    background_normal: '' # remove default button BG
 <SecondScreen>:
   Button:
     text: 'To Screen one'
