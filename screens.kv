@@ -21,21 +21,20 @@
       background_color: 0,0,0,0.2
       background_normal: '' # remove default button BG
 <SecondScreen>:
-    FloatLayout:
+  FloatLayout:
+    Button:
+      text: 'To Screen one'
+      size_hint: (0.3, 0.15)
+      pos_hint: {'center_x': 0.5, 'center_y': 0.8}
+      on_press:
+          root.manager.transition.direction = 'right'
+          root.manager.current = 'first'
 
-        Button:
-            text: 'To Screen one'
-            size_hint: (0.3, 0.15)
-            pos_hint: {'center_x': 0.5, 'center_y': 0.8}
-            on_press:
-                root.manager.transition.direction = 'right'
-                root.manager.current = 'first'
-
-        Button:
-            id: motor_button
-            text: 'OFF'
-            font_size: 30
-            size_hint: (0.3, 0.2)
-            pos_hint: {'center_x': 0.5, 'center_y': 0.4}
-            on_release: app.toggle_motor(self)
+    Button:
+      id: motor_button
+      text: 'OFF'
+      font_size: 30
+      size_hint: (0.3, 0.2)
+      pos_hint: {'center_x': 0.5, 'center_y': 0.4}
+      on_release: app.toggle_motor(self)
   
