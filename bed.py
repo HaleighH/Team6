@@ -46,7 +46,7 @@ DEBOUNCE_SECONDS = 0.3 # how long to ignore extra taps after one registers
 class BedApp(App): # Defines your app by inheriting from Kivy's App
     def build(self): # returns display (called once)
         # Screen
-        sm= Screen Manager()
+        sm= ScreenManager()
         sm.add_widget(FirstScreen(name='first'))
         sm.add_widget(SecondScreen(name='second'))
         return sm
