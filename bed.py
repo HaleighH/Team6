@@ -10,7 +10,6 @@ from gpiod.line import Direction, Value # Direction (input or output) and Value 
 from kivy.app import App # base class for every Kivy program
 from kivy.uix.button import Button # clickable widget
 from kivy.uix.floatlayout import FloatLayout # freely position and size UI elements
-from kivy.config import Config 
 from kivy.uix.label import Label
 
 MOTOR_PIN = 26
@@ -20,7 +19,7 @@ DEBOUNCE_SECONDS = 0.3 # how long to ignore extra taps after one registers
 class BedApp(App): # Defines your app by inheriting from Kivy's App
     def build(self): # returns display (called once)
         #remove taskbar 
-        Config.set('graphics', 'borderless', '1')
+        Config.set('graphics', 'fullscreen', 'auto')
         
         # claims pin 26 from the GPIO system
         self.request = gpiod.request_lines(
