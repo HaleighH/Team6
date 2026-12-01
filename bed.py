@@ -31,13 +31,6 @@ DEBOUNCE_SECONDS = 0.3 # how long to ignore extra taps after one registers
 
 class BedApp(App): # Defines your app by inheriting from Kivy's App
     def build(self): # returns display (called once)
-        #Load screens.kv
-        Builder.load_file('screens.kv')
-        # Screen
-        sm= ScreenManager()
-        sm.add_widget(FirstScreen(name='first'))
-        sm.add_widget(SecondScreen(name='second'))
-        return sm
     # CHAT Set up GPIO
         self.request = gpiod.request_lines(
             "/dev/gpiochip0",
