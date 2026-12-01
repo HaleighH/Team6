@@ -11,19 +11,19 @@ from kivy.app import App # base class for every Kivy program
 from kivy.uix.button import Button # clickable widget
 from kivy.uix.floatlayout import FloatLayout # freely position and size UI elements
 
-LED_PIN = 26
+MOTOR_PIN = 26
 DEBOUNCE_SECONDS = 0.3 # how long to ignore extra taps after one registers
 
 
-class LedApp(App): # Defines your app by inheriting from Kivy's App
+class BedApp(App): # Defines your app by inheriting from Kivy's App
     def build(self): # returns display (called once)
         # claims pin 26 from the GPIO system
         self.request = gpiod.request_lines(
             "/dev/gpiochip0",
             consumer="led-button",
-            config={LED_PIN: gpiod.LineSettings(direction=Direction.OUTPUT)},
+            config={MOTOR_PIN: gpiod.LineSettings(direction=Direction.OUTPUT)},
         )
-        self.request.set_value(LED_PIN, Value.INACTIVE) # Starts with LED off.
+        self.request.set_value(MOTOR_PIN, Value.INACTIVE) # Starts with LED off.
 
         # variables: 
         self.led_on = False # tracks whether the LED is currently on
@@ -58,15 +58,15 @@ class LedApp(App): # Defines your app by inheriting from Kivy's App
         self.led_on = not self.led_on
         # sets the pin and updates display
         if self.led_on:
-            self.request.set_value(LED_PIN, Value.ACTIVE)
+            self.request.set_value(MOTOR_PIN, Value.ACTIVE)
             button.text = "ON"
         else:
-            self.request.set_value(LED_PIN, Value.INACTIVE)
+            self.request.set_value(MOTOR_PIN, Value.INACTIVE)
             button.text = "OFF"
 
     # window closes
     def on_stop(self):
-        self.request.set_value(LED_PIN, Value.INACTIVE)
+        self.request.set_value(MOTOR_PIN, Value.INACTIVE)
         self.request.release()
 
 # Creates an instance of your app and starts it.
