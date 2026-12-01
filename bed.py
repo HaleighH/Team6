@@ -2,6 +2,8 @@ import time # debounce timer (time.monotonic()).
 
 from kivy.config import Config
 # Kivy's Config controls: Must be set before other Kivy imports: 
+#remove taskbar 
+Config.set('graphics', 'fullscreen', 'auto')
 # treat the mouse as a plain mouse and not draw the red "multitouch dot" on long presses
 Config.set("input", "mouse", "mouse,disable_multitouch")
 
@@ -18,9 +20,6 @@ DEBOUNCE_SECONDS = 0.3 # how long to ignore extra taps after one registers
 
 class BedApp(App): # Defines your app by inheriting from Kivy's App
     def build(self): # returns display (called once)
-        #remove taskbar 
-        Config.set('graphics', 'fullscreen', 'auto')
-        
         # claims pin 26 from the GPIO system
         self.request = gpiod.request_lines(
             "/dev/gpiochip0",
