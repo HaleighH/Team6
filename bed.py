@@ -13,6 +13,31 @@ from kivy.app import App # base class for every Kivy program
 from kivy.uix.button import Button # clickable widget
 from kivy.uix.floatlayout import FloatLayout # freely position and size UI elements
 from kivy.uix.label import Label
+from kivy.uix.boxlayout import BoxLayout
+
+# multiple screens
+from kivy.uix.screenmanager import ScreenManager, Screen
+
+class FirstScreen(Screen):
+    def __init__(self, **kwargs): # keywordsarguments
+        super().__init__(**kwargs) # constructor
+        layout = BoxLayout(orientation='vertical')
+        layout.add_widget(Button(text='Screen Two', on_press=self.go_to_second_screen))
+        self.add_widget(layout)
+
+    def go_to_second_screen(self, instance):
+        self.manager.current = 'second' #switch to second screen
+
+class SecondScreen(Screen):
+    def __init__(self, **kwargs): # keywordsarguments
+        super().__init__(**kwargs) # constructor
+        
+        layout = BoxLayout(orientation='vertical')
+        layout.add_widget(Button(text='Screen One', on_press=self.go_to_first_screen))
+        self.add_widget(layout)
+
+    def go_to_first_screen(self, instance):
+        self.manager.current = 'first' #switch to first screen
 
 MOTOR_PIN = 26
 DEBOUNCE_SECONDS = 0.3 # how long to ignore extra taps after one registers
@@ -20,6 +45,12 @@ DEBOUNCE_SECONDS = 0.3 # how long to ignore extra taps after one registers
 
 class BedApp(App): # Defines your app by inheriting from Kivy's App
     def build(self): # returns display (called once)
+        # Screen
+        sm= Screen Manager()
+        sm.add_widget(FirstScreen(name='first'))
+        sm.add_widget(SecondScreen(name='second'))
+        return sm
+        
         # claims pin 26 from the GPIO system
         self.request = gpiod.request_lines(
             "/dev/gpiochip0",
@@ -32,8 +63,7 @@ class BedApp(App): # Defines your app by inheriting from Kivy's App
         self.led_on = False # tracks whether the LED is currently on
         self.last_toggle = 0.0 # records the time of the last accepted tap
 
-        # create Label
-        return Label(text='Hello Nurse')
+        # create Label return Label(text='Hello Nurse')
         
         # Creates the button:
         self.button = Button(
