@@ -1,6 +1,14 @@
 <FirstScreen>:
   Image: 
     source: 'background.png' 
+    allow_stretch: True
+    keep_ratio: True
+    size_hint: None, None
+    size:
+      (self.parent.width, self.parent.width / self.image_ratio) \
+      if self.image_ratio < self.parent.width / self.parent.height \
+      else (self.parent.height * self.image_ratio, self.parent.height)
+  pos_hint {'center_x': 0.5, 'center_y: 0.5 }
     
   Button:
     text: 'To Screen two'
