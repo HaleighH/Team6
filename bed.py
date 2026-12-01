@@ -70,10 +70,10 @@ class BedApp(App): # Defines your app by inheriting from Kivy's App
 
         if self.motor_on:
             self.request.set_value(MOTOR_PIN, Value.ACTIVE)
-            button.text = "ON"
+            button.text = "OFF"
         else:
             self.request.set_value(MOTOR_PIN, Value.INACTIVE)
-            button.text = "OFF"
+            button.text = "ON"
 
     def on_stop(self):
 
